@@ -30,6 +30,11 @@
   services.fwupd.enable = true;
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.amd.updateMicrocode = true;
+  services.bootvine.enable = true;
+  services.bootvine.theme = {
+    name = "catppuccin-mocha";
+    base09 = "f9e2af";
+};
 
   # Garbage Collection
   nix.gc = {

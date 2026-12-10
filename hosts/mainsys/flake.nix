@@ -13,9 +13,12 @@
 
     dms.url = "github:duxlabs-dev/dux-shell/stable";
     dms.inputs.nixpkgs.follows = "nixpkgs";
+
+    bootvine.url = "git+https://codeberg.org/wvhulle/bootvine";
+    bootvine.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, niri, dms, ... } @ inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, niri, dms, bootvine, ... } @ inputs:
   let
     system = "x86_64-linux";
 
@@ -33,6 +36,7 @@
         ./hardware-configuration.nix
         dms.nixosModules.dank-material-shell
         niri.nixosModules.niri
+        bootvine.nixosModules.default
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
